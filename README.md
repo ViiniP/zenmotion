@@ -1,10 +1,20 @@
 # ZenMotion
 
-Aplicativo de Mobile II com Expo SDK 57, sensores de movimento e histórico local.
+Aplicativo de estabilidade desenvolvido em grupo na disciplina de Mobile II. Durante uma sessão, o acelerômetro e o giroscópio do celular detectam inclinação e rotação. A posição da esfera na tela acompanha o movimento, e o resultado fica salvo no aparelho.
 
-Para estudar o código com o grupo, siga o [guia completo de estudo](docs/guia-estudo.md), com responsabilidades por arquivo, fluxos de execução, exemplos, exercícios e roteiro de apresentação.
+**React Native · Expo · TypeScript · AsyncStorage · TanStack Query**
 
-A validação do perfil fica no formulário. O armazenamento usa o formato gerado pelo próprio aplicativo, com leitura/escrita simples e mensagens de falha. Os cálculos e operações de dados usam nomes locais em português, mantendo os campos já utilizados nos registros salvos.
+## Como funciona uma sessão
+
+| Etapa | Decisão de implementação |
+| --- | --- |
+| [Ler os sensores](src/services/motionSensors.ts) | Interromper a coleta quando faltam leituras e liberar os sensores ao sair da sessão. |
+| [Calcular a estabilidade](src/utils/calculateStability.ts) | Suavizar o movimento da esfera na tela e usar os dados reais na pontuação. |
+| [Sincronizar o histórico](src/services/sessionsApi.ts) | Salvar no aparelho e verificar os IDs já recebidos pela API antes de reenviar. |
+
+**Para avaliar sem celular**, rode `npm run test:hardware` depois de instalar as dependências. Os [15 testes com sensores simulados](tests/hardware.test.mjs) cobrem situações como permissão negada, perda de leituras e encerramento da sessão. Para experimentar o movimento real, use um aparelho físico.
+
+[Guia do projeto](docs/guia-estudo.md) · [Integração com a API](docs/api.md) · [Teste em aparelho](docs/hardware.md)
 
 ## Executar o app e a API local
 
